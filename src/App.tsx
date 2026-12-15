@@ -22,6 +22,7 @@ const FALLBACK_SITES: NexusSite[] = [
   { slug: 'dsv-zombi', title: 'DSV-Zombi', url: 'https://retgar11099-crypto.github.io/dsv-zombi/', maintenance: false, sort: 4 },
   { slug: 'gihten', title: 'Gihten', url: 'https://retgar11099-crypto.github.io/gihten/', maintenance: false, sort: 5 },
   { slug: 'watchgrid', title: 'WATCH_GRID', url: 'https://watch.protocold7.ru/', maintenance: false, sort: 7 },
+  { slug: 'tarkov', title: 'Tarkov', url: 'https://protocold7.ru/tarkov/', maintenance: false, sort: 8 },
 ]
 
 // Скрытые сайты: остаются в сети (доступ по секрету), но не показываются в хабе и консоли.

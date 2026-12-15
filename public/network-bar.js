@@ -18,6 +18,7 @@
       { slug: 'dsv-zombi', title: 'DSV-Zombi', url: 'https://retgar11099-crypto.github.io/dsv-zombi/' },
       { slug: 'gihten', title: 'Gihten', url: 'https://lich.protocold7.ru/' },
       { slug: 'watchgrid', title: 'WATCH_GRID', url: 'https://watch.protocold7.ru/' },
+      { slug: 'tarkov', title: 'Tarkov', url: 'https://protocold7.ru/tarkov/', sort: 8 },
     ];
 
     var mount = document.createElement('div');
@@ -120,7 +121,13 @@
         try {
           if (xhr.status >= 200 && xhr.status < 300) {
             var data = JSON.parse(xhr.responseText);
-            if (data && data.length) render(data);
+            if (data && data.length) {
+              var known = {};
+              data.forEach(function (s) { known[s.slug] = 1; });
+              var merged = data.concat(FALLBACK.filter(function (s) { return !known[s.slug]; }));
+              merged.sort(function (a, b) { return (a.sort == null ? 98 : a.sort) - (b.sort == null ? 98 : b.sort); });
+              render(merged);
+            }
           }
         } catch (e) {}
       };
